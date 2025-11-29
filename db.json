@@ -1,0 +1,22 @@
+{
+  "students": [
+    {
+      "id": "041b",
+      "firstName": "souidi",
+      "lastName": "yahya",
+      "birthDate": "2002-11-11"
+    },
+    {
+      "id": "ea3c",
+      "firstName": "amine",
+      "lastName": "amine",
+      "birthDate": "2004-11-11"
+    },
+    {
+      "id": "5771",
+      "firstName": "ss",
+      "lastName": "ss",
+      "birthDate": "1999-11-11"
+    }
+  ]
+}

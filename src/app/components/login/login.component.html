@@ -1,0 +1,109 @@
+<!-- src/app/components/login/login.component.html -->
+
+<div class="auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-5 col-lg-4">
+        <div class="auth-card shadow-lg">
+          <div class="auth-header text-center mb-4">
+            <div class="auth-icon mb-3">
+              <i class="bi bi-box-arrow-in-right"></i>
+            </div>
+            <h3 class="fw-bold">Welcome Back</h3>
+            <p class="text-muted">Login to your account</p>
+          </div>
+          <div class="card-body">
+            <!-- Message d'erreur -->
+            <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+              {{ errorMessage }}
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <!-- Username -->
+              <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">
+                  <i class="bi bi-person me-1"></i>Username
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  class="form-control form-control-lg"
+                  formControlName="username"
+                  [class.is-invalid]="
+                    f['username'].invalid && f['username'].touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="f['username'].invalid && f['username'].touched"
+                >
+                  <span *ngIf="f['username'].errors?.['required']"
+                    >Username is required</span
+                  >
+                  <span *ngIf="f['username'].errors?.['minlength']"
+                    >Username must be at least 3 characters</span
+                  >
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">
+                  <i class="bi bi-lock me-1"></i>Password
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control form-control-lg"
+                  formControlName="password"
+                  [class.is-invalid]="
+                    f['password'].invalid && f['password'].touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="f['password'].invalid && f['password'].touched"
+                >
+                  <span *ngIf="f['password'].errors?.['required']"
+                    >Password is required</span
+                  >
+                  <span *ngIf="f['password'].errors?.['minlength']"
+                    >Password must be at least 6 characters</span
+                  >
+                </div>
+              </div>
+
+              <!-- Boutons -->
+              <div class="d-grid gap-2 mt-4">
+                <button
+                  type="submit"
+                  class="btn btn-gradient-custom btn-lg text-white"
+                  [disabled]="loading || loginForm.invalid"
+                >
+                  <span
+                    *ngIf="loading"
+                    class="spinner-border spinner-border-sm me-2"
+                  ></span>
+                  {{ loading ? "Logging in..." : "Login" }}
+                </button>
+              </div>
+            </form>
+
+            <!-- Lien vers l'inscription -->
+            <div class="text-center mt-4">
+              <p class="mb-0 text-muted">
+                Don't have an account?
+                <a
+                  routerLink="/register"
+                  class="text-decoration-none fw-semibold link-gradient"
+                  >Register here</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
